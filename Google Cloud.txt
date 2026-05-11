@@ -1,0 +1,440 @@
+# Complete Practical Steps
+
+## Installation and Configure Google App Engine
+
+Based on your practical and the issues you faced.
+
+---
+
+# Step 1: Open Google Cloud Platform
+
+Search:
+
+```text id="u6wz8n"
+Google Cloud Platform
+```
+
+Open Console and login.
+
+---
+
+# Step 2: Create New Project
+
+* Click project dropdown
+* Select:
+
+```text id="3h9mru"
+New Project
+```
+
+* Give project name
+* Click:
+
+```text id="0m83xv"
+Create
+```
+
+---
+
+# Step 3: Select Project
+
+After project creation:
+
+* Click project dropdown
+* Select your project
+
+---
+
+# Step 4: Search App Engine
+
+In search bar type:
+
+```text id="dzh0h6"
+App Engine
+```
+
+Open:
+
+```text id="h75h5q"
+App Engine
+```
+
+---
+
+# Step 5: Create Application
+
+* Click:
+
+```text id="y6b8lx"
+Create Application
+```
+
+* Select region
+* Click:
+
+```text id="1c1s5p"
+Next
+```
+
+---
+
+# Step 6: Skip Tutorial
+
+Scroll down and click:
+
+```text id="3vkp9w"
+I'll do this later
+```
+
+---
+
+# Step 7: Enable App Engine Admin API
+
+Search:
+
+```text id="fblmnl"
+App Engine Admin API
+```
+
+Open it and click:
+
+```text id="dd4qfy"
+Enable
+```
+
+---
+
+# Step 8: Open Cloud Shell
+
+Click terminal icon:
+
+```text id="7e9u31"
+Activate Cloud Shell
+```
+
+Wait for terminal to start.
+
+---
+
+# Step 9: Create GitHub Repository
+
+Go to [GitHub](https://github.com?utm_source=chatgpt.com)
+
+* Login
+* Click:
+
+```text id="0ky0xj"
+New Repository
+```
+
+* Give repository name
+* Click:
+
+```text id="mggu4p"
+Create Repository
+```
+
+---
+
+# Step 10: Create Python File
+
+Inside repository:
+
+* Click:
+
+```text id="n8jlwm"
+Add File → Create New File
+```
+
+Example filename:
+
+```text id="xy62ld"
+add.py
+```
+
+Write code:
+
+```python id="t8ubf7"
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+
+print("Sum is :", a + b)
+```
+
+Commit changes.
+
+---
+
+# Step 11: Copy Repository URL
+
+Click:
+
+```text id="wmg9fi"
+Code
+```
+
+Copy HTTPS URL.
+
+Example:
+
+```text id="a0e6hl"
+https://github.com/username/repository.git
+```
+
+---
+
+# Step 12: Clone Repository in Cloud Shell
+
+Command:
+
+```bash id="1ck4m0"
+git clone repository-url
+```
+
+Example:
+
+```bash id="f4u2fe"
+git clone https://github.com/SohamChaudha/Codes.git
+```
+
+---
+
+# Problem You Faced #1
+
+You got:
+
+```text id="70mk4r"
+fatal: destination path 'Codes' already exists
+```
+
+## Reason
+
+Repository was already cloned earlier.
+
+## Solution
+
+Do not clone again.
+
+Simply enter folder:
+
+```bash id="jjxjz7"
+cd Codes
+```
+
+---
+
+# Problem You Faced #2
+
+You typed:
+
+```bash id="xqqf4g"
+cdCodes
+```
+
+## Error
+
+```text id="q9dyvx"
+command not found
+```
+
+## Reason
+
+Space missing after `cd`
+
+## Correct Command
+
+```bash id="jlwmzi"
+cd Codes
+```
+
+---
+
+# Step 13: Check Files
+
+Command:
+
+```bash id="n3y41i"
+ls
+```
+
+---
+
+# Problem You Faced #3
+
+`add.py` was not showing initially.
+
+## Reason
+
+Local repository was older than GitHub repository.
+
+## Solution
+
+Use:
+
+```bash id="5w02g4"
+git pull
+```
+
+Then again:
+
+```bash id="3bxltm"
+ls
+```
+
+Now all files appear.
+
+---
+
+# Step 14: Run Python Program
+
+Command:
+
+```bash id="8j0l1v"
+python3 add.py
+```
+
+---
+
+# Problem You Faced #4
+
+You got:
+
+```text id="shvjlwm"
+SyntaxError: invalid syntax
+```
+
+## Reason
+
+Wrong print statement.
+
+Wrong:
+
+```python id="5vbjlwm"
+print("Sum is :" a + b)
+```
+
+Correct:
+
+```python id="b7tyqo"
+print("Sum is :", a + b)
+```
+
+---
+
+# Problem You Faced #5
+
+`Ctrl + X` in nano editor was not working.
+
+## Solution
+
+Alternative method:
+
+```bash id="x9d2n4"
+cat > add.py
+```
+
+Paste code.
+
+Then press:
+
+```text id="rtjlwm"
+Ctrl + D
+```
+
+to save.
+
+---
+
+# Final Run
+
+Run:
+
+```bash id="jjgxpc"
+python3 add.py
+```
+
+Example output:
+
+```text id="pjlwmz"
+Enter first number: 5
+Enter second number: 10
+Sum is : 15
+```
+
+---
+
+# Important Commands Used
+
+| Command           | Purpose           |
+| ----------------- | ----------------- |
+| `git clone`       | Copy repository   |
+| `git pull`        | Update repository |
+| `ls`              | Show files        |
+| `cd`              | Change directory  |
+| `python3 file.py` | Run Python file   |
+| `nano file.py`    | Edit file         |
+| `cat > file.py`   | Create/edit file  |
+
+---
+
+# Viva Questions
+
+## What is Cloud Computing?
+
+Providing computing services over internet.
+
+---
+
+## What is Google App Engine?
+
+A PaaS service used to deploy applications.
+
+---
+
+## What is Cloud Shell?
+
+Browser-based Linux terminal provided by GCP.
+
+---
+
+## What is GitHub?
+
+Online platform to host repositories.
+
+---
+
+## What is Git?
+
+Version control system.
+
+---
+
+## What is Version Control?
+
+A system used to track and manage changes in files or source code.
+
+---
+
+## Difference Between SaaS, PaaS, IaaS
+
+### SaaS
+
+Software provided over internet.
+
+### PaaS
+
+Platform provided for application development.
+
+### IaaS
+
+Infrastructure like servers provided virtually.
+
+---
+
+# Service Models Examples
+
+| Model | Example           |
+| ----- | ----------------- |
+| SaaS  | Gmail             |
+| PaaS  | Google App Engine |
+| IaaS  | AWS EC2           |

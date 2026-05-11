@@ -1,0 +1,69 @@
+1. What is MST?
+
+A Minimum Spanning Tree connects all vertices with minimum cost and without cycles.
+
+2. Which algorithm type is Kruskal?
+
+Greedy Algorithm.
+
+3. What data structure is used?
+
+Disjoint Set / Union-Find.
+
+4. Why do we sort edges?
+
+To always choose minimum weight edge first.
+
+5. How is cycle detected?
+
+Using Union-Find (Disjoint Set).
+
+6. Time Complexity?
+O(ElogE)
+7. Difference between Prim’s and Kruskal?
+Prim’s	Kruskal
+Vertex based	Edge based
+Uses priority queue	Uses sorting
+Better for dense graphs	Better for sparse graphs
+
+Kruskal’s Algorithm is a greedy algorithm used to find Minimum Spanning Tree.
+First, all graph edges are sorted in increasing order of weight. Then the algorithm picks the smallest edge one by one. If adding the edge does not form a cycle, it is included in the MST. Cycle detection is done using Disjoint Set or Union-Find. The process continues until V-1 edges are selected.”
+
+What is Kruskal’s Algorithm?
+
+Kruskal’s Algorithm is a Greedy Algorithm used to find the Minimum Spanning Tree.
+
+It works by:
+
+Sorting all edges in increasing order of weight
+Picking the smallest edge
+Checking if adding the edge forms a cycle
+If no cycle forms → include the edge
+Repeat until MST contains V−1 edges
+Main Concept Used
+Disjoint Set / Union-Find
+
+Kruskal uses a data structure called:
+
+Disjoint Set
+also called Union-Find
+
+It helps in:
+
+detecting cycles efficiently
+keeping track of connected components
+Time Complexity
+
+Sorting edges:
+
+O(ElogE)
+
+Union-Find operations are almost constant.
+
+Overall Complexity:
+
+O(ElogE)
+
+Where:
+
+E = number of edges

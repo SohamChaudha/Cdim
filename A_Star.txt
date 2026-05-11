@@ -1,0 +1,548 @@
+# A* Search Algorithm — Complete Theory
+
+---
+
+# Introduction
+
+A* (A-Star) is one of the most important and widely used:
+
+# Artificial Intelligence Search Algorithms
+
+It is used to find the:
+
+# Shortest and Optimal Path
+
+between:
+
+```text id="08zeb9"
+Start Node → Goal Node
+```
+
+---
+
+# Definition
+
+> A* is an informed heuristic search algorithm that combines actual path cost and estimated goal cost to find the shortest path efficiently.
+
+---
+
+# Why Is It Called A*?
+
+The name:
+
+```text id="c4cjlwm"
+A*
+```
+
+is pronounced:
+
+```text id="mjlwmx"
+“A-Star”
+```
+
+The `*` means:
+
+```text id="bxjlwm"
+Optimal / Best version
+```
+
+of search algorithm.
+
+---
+
+# Type of Algorithm
+
+A* is:
+
+| Property           | Type              |
+| ------------------ | ----------------- |
+| Search Type        | Informed Search   |
+| Strategy           | Best First Search |
+| Uses Heuristic     | Yes               |
+| Finds Optimal Path | Yes               |
+
+---
+
+# Main Idea of A*
+
+A* selects the node having:
+
+# Minimum Total Cost
+
+using formula:
+
+[
+f(n)=g(n)+h(n)
+]
+
+f(n)=g(n)+h(n)
+
+---
+
+# Meaning of Terms
+
+| Symbol | Meaning                     |
+| ------ | --------------------------- |
+| (g(n)) | Actual cost from start node |
+| (h(n)) | Estimated cost to goal      |
+| (f(n)) | Total estimated cost        |
+
+---
+
+# Working Principle
+
+A* works by:
+
+1. Starting from source node
+2. Exploring neighboring nodes
+3. Calculating costs
+4. Choosing best node
+5. Repeating until goal reached
+
+---
+
+# Heuristic Function
+
+The heuristic function estimates:
+
+# “How far the goal is”
+
+It helps algorithm move intelligently toward destination.
+
+---
+
+# Common Heuristics
+
+| Heuristic          | Used For               |
+| ------------------ | ---------------------- |
+| Manhattan Distance | Grid movement          |
+| Euclidean Distance | Straight-line movement |
+| Misplaced Tiles    | 8 Puzzle               |
+| Diagonal Distance  | 8-direction grids      |
+
+---
+
+# Manhattan Distance
+
+Used when movement allowed only in:
+
+* Up
+* Down
+* Left
+* Right
+
+Formula:
+
+[
+|x_1-x_2|+|y_1-y_2|
+]
+
+|x_1-x_2|+|y_1-y_2|
+
+---
+
+# Example of Manhattan Distance
+
+Current node:
+
+```text id="5yzrpp"
+(2,1)
+```
+
+Goal node:
+
+```text id="ch3jrm"
+(4,4)
+```
+
+Distance:
+
+```text id="8xjlwm"
+|2-4| + |1-4|
+= 2 + 3
+= 5
+```
+
+---
+
+# Components of A*
+
+---
+
+# 1. Open List
+
+Stores:
+
+# Nodes yet to be explored
+
+Usually implemented using:
+
+```text id="3mr1gh"
+Priority Queue
+```
+
+---
+
+# 2. Closed List
+
+Stores:
+
+# Already visited nodes
+
+Prevents repeated exploration.
+
+---
+
+# 3. Node
+
+Each node stores:
+
+| Variable | Purpose        |
+| -------- | -------------- |
+| x,y      | Position       |
+| g        | Actual cost    |
+| h        | Heuristic cost |
+| f        | Total cost     |
+
+---
+
+# Priority Queue
+
+A* uses:
+
+# Priority Queue
+
+because it must always select node with:
+
+```text id="0j6lqm"
+Smallest f(n)
+```
+
+---
+
+# Algorithm Steps
+
+---
+
+# Step 1
+
+Insert start node into Open List.
+
+---
+
+# Step 2
+
+Remove node with smallest f(n).
+
+---
+
+# Step 3
+
+If goal reached → Stop.
+
+---
+
+# Step 4
+
+Otherwise explore neighbors.
+
+---
+
+# Step 5
+
+Calculate:
+
+[
+f(n)=g(n)+h(n)
+]
+
+for neighbors.
+
+---
+
+# Step 6
+
+Insert neighbors into Open List.
+
+---
+
+# Step 7
+
+Repeat until goal found.
+
+---
+
+# Example
+
+Suppose:
+
+```text id="jlwm4r"
+Start = A
+Goal = G
+```
+
+Possible paths:
+
+```text id="axc98n"
+A → B → G
+A → C → G
+```
+
+A* calculates costs and chooses best path.
+
+---
+
+# Applications of A*
+
+---
+
+# 1. Video Games
+
+Used for:
+
+* NPC movement
+* Enemy AI
+* Maze solving
+
+Examples:
+
+* Pacman
+* RPG games
+* Strategy games
+
+---
+
+# 2. GPS Navigation
+
+Used in:
+
+* Google Maps
+* Route optimization
+
+---
+
+# 3. Robotics
+
+Robot path planning.
+
+---
+
+# 4. Network Routing
+
+Shortest path in communication networks.
+
+---
+
+# 5. Puzzle Solving
+
+Used in:
+
+* 8 Puzzle
+* 15 Puzzle
+
+---
+
+# Advantages of A*
+
+| Advantage   | Explanation              |
+| ----------- | ------------------------ |
+| Fast        | Uses heuristic           |
+| Optimal     | Finds shortest path      |
+| Complete    | Finds solution if exists |
+| Intelligent | Goal-oriented search     |
+
+---
+
+# Disadvantages of A*
+
+| Disadvantage           | Explanation                      |
+| ---------------------- | -------------------------------- |
+| High memory usage      | Stores many nodes                |
+| Slower for huge graphs | Complexity increases             |
+| Depends on heuristic   | Bad heuristic reduces efficiency |
+
+---
+
+# Time Complexity
+
+Worst case:
+
+```text id="iylu40"
+O(b^d)
+```
+
+Where:
+
+| Symbol | Meaning          |
+| ------ | ---------------- |
+| b      | Branching factor |
+| d      | Depth            |
+
+---
+
+# Space Complexity
+
+Also:
+
+```text id="sdvjlwm"
+O(b^d)
+```
+
+because many nodes stored.
+
+---
+
+# Admissible Heuristic
+
+A heuristic is admissible if:
+
+# It never overestimates actual cost.
+
+This guarantees:
+
+# Optimal Solution
+
+---
+
+# Consistent Heuristic
+
+A heuristic is consistent if:
+
+```text id="xwxnfb"
+Estimated cost always decreases properly
+```
+
+while moving toward goal.
+
+---
+
+# Difference Between A* and Other Algorithms
+
+---
+
+# A* vs BFS
+
+| BFS                 | A*                   |
+| ------------------- | -------------------- |
+| No heuristic        | Uses heuristic       |
+| Explores many nodes | Explores fewer nodes |
+| Slower              | Faster               |
+
+---
+
+# A* vs DFS
+
+| DFS         | A*                  |
+| ----------- | ------------------- |
+| Depth-based | Cost-based          |
+| Not optimal | Optimal             |
+| Uses stack  | Uses priority queue |
+
+---
+
+# A* vs Dijkstra
+
+| Dijkstra                | A*             |
+| ----------------------- | -------------- |
+| No heuristic            | Uses heuristic |
+| Explores all directions | Goal-directed  |
+| Slower                  | Faster         |
+
+---
+
+# A* in Your Practical
+
+Your code solves:
+
+# Grid Pathfinding Problem
+
+where:
+
+* `0` = free path
+* `1` = obstacle
+
+The algorithm finds shortest route from:
+
+```text id="1mjlwm"
+Start → Goal
+```
+
+---
+
+# Output Meaning
+
+Example:
+
+```text id="jlwm76"
+(0,0) (1,0) (2,0)
+```
+
+These are:
+
+# Visited coordinates
+
+chosen by A* as best path.
+
+---
+
+# Real-Life Analogy
+
+Imagine:
+
+* You are driving to destination
+* You know current distance traveled
+* GPS estimates remaining distance
+
+A* combines both to choose best route.
+
+---
+
+# Important Viva Definitions
+
+---
+
+# Search Algorithm
+
+Algorithm used to explore states to reach goal.
+
+---
+
+# Informed Search
+
+Search using heuristic knowledge.
+
+---
+
+# Heuristic
+
+Estimated distance to goal.
+
+---
+
+# Pathfinding
+
+Finding shortest route between source and destination.
+
+---
+
+# Optimal Solution
+
+Best possible shortest path.
+
+---
+
+# Best First Search
+
+Algorithm selecting most promising node first.
+
+---
+
+# Complete Algorithm
+
+Algorithm guaranteed to find solution if it exists.
+
+---
+
+# One-Line Viva Answer
+
+> A* is an informed heuristic search algorithm used to efficiently find the shortest optimal path between a start node and a goal node.

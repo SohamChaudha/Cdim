@@ -1,0 +1,521 @@
+# Practical No. 1 — Amazon EC2 Complete Step-by-Step Implementation
+
+This guide includes:
+
+* Full implementation steps
+* Common errors you faced
+* Troubleshooting
+* Viva points
+
+---
+
+# Aim
+
+To study and implement [Amazon EC2](https://aws.amazon.com/ec2/?utm_source=chatgpt.com) service by launching and connecting to an EC2 Ubuntu instance.
+
+---
+
+# Step 1 — Login to AWS
+
+1. Open:
+
+[AWS Console](https://aws.amazon.com/console/?utm_source=chatgpt.com)
+
+2. Login using:
+
+* Root user email
+  OR
+* IAM user
+
+---
+
+# Step 2 — Open EC2 Dashboard
+
+1. Search:
+
+   ```text id="x8lfw7"
+   EC2
+   ```
+2. Open EC2 service
+
+---
+
+# Step 3 — Launch Instance
+
+1. Click:
+
+   ```text id="9rvdkg"
+   Launch Instance
+   ```
+
+---
+
+# Step 4 — Configure Instance
+
+## A. Enter Instance Name
+
+Example:
+
+```text id="7p0rj2"
+my-web-server
+```
+
+---
+
+## B. Select AMI
+
+Choose:
+
+```text id="6z3bcz"
+Ubuntu Server
+```
+
+This is the OS template.
+
+---
+
+## C. Select Instance Type
+
+Choose:
+
+```text id="9kzj3v"
+t2.micro
+```
+
+(Free tier eligible)
+
+---
+
+# Step 5 — Create Key Pair
+
+1. Click:
+
+   ```text id="eqzgh0"
+   Create new key pair
+   ```
+
+2. Enter name:
+
+```text id="ubjlwm"
+soham1
+```
+
+3. Type:
+
+* RSA
+* `.pem`
+
+4. Download file
+
+IMPORTANT:
+Store `.pem` safely.
+
+---
+
+# Step 6 — Configure Network
+
+## Enable
+
+✅ Auto-assign public IP
+
+---
+
+# Step 7 — Configure Security Group
+
+Create security group.
+
+Add inbound rules:
+
+| Type  | Port | Source   |
+| ----- | ---- | -------- |
+| SSH   | 22   | Anywhere |
+| HTTP  | 80   | Anywhere |
+| HTTPS | 443  | Anywhere |
+
+This is VERY important.
+
+---
+
+# Step 8 — Launch Instance
+
+Click:
+
+```text id="gjlwm0"
+Launch Instance
+```
+
+---
+
+# Step 9 — Wait for Status Checks
+
+Go to:
+
+* Instances
+
+Verify:
+
+✅ Running state
+✅ 3/3 status checks passed
+✅ Public IPv4 assigned
+
+---
+
+# Step 10 — Try Direct Connect
+
+1. Select instance
+
+2. Click:
+
+   ```text id="jlwm8x"
+   Connect
+   ```
+
+3. Use:
+
+* Username:
+
+  ```text id="jlwm9u"
+  ubuntu
+  ```
+
+4. Click Connect
+
+---
+
+# ERROR YOU FACED #1
+
+## “Failed to connect to your instance”
+
+### Causes
+
+* EC2 Instance Connect issue
+* Browser issue
+* SSH problem
+
+### Fix
+
+Use CloudShell SSH instead.
+
+---
+
+# Step 11 — Open AWS CloudShell
+
+Top-right corner:
+
+* Click terminal icon:
+
+```text id="8l7jlwm"
+>_
+```
+
+CloudShell opens.
+
+---
+
+# Step 12 — Upload PEM File
+
+In CloudShell:
+
+1. Actions
+2. Upload file
+3. Upload:
+
+```text id="jlwm7b"
+soham1.pem
+```
+
+---
+
+# Step 13 — Verify File Upload
+
+Run:
+
+```bash id="qjlwm1"
+ls
+```
+
+You should see:
+
+```text id="4jlwmw"
+soham1.pem
+```
+
+---
+
+# ERROR YOU FACED #2
+
+## “Identity file not accessible”
+
+### Cause
+
+PEM file not uploaded.
+
+### Fix
+
+Upload `.pem` file correctly.
+
+---
+
+# Step 14 — Give Permission to PEM File
+
+Run:
+
+```bash id="mjlwm4"
+chmod 400 soham1.pem
+```
+
+---
+
+# ERROR YOU FACED #3
+
+## “Permissions are too open”
+
+### Cause
+
+PEM file permissions insecure.
+
+### Fix
+
+```bash id="jlwm9z"
+chmod 400 soham1.pem
+```
+
+---
+
+# Step 15 — Connect Using SSH
+
+Run:
+
+```bash id="6jlwmx"
+ssh -i "soham1.pem" ubuntu@your-public-dns
+```
+
+Example:
+
+```bash id="jlwm5s"
+ssh -i "soham1.pem" ubuntu@ec2-16-170-228-234.eu-north-1.compute.amazonaws.com
+```
+
+---
+
+# Step 16 — First-Time SSH Confirmation
+
+You will see:
+
+```text id="jlwm2v"
+Are you sure you want to continue connecting?
+```
+
+Type:
+
+```text id="xjlwm3"
+yes
+```
+
+Press Enter.
+
+---
+
+# Successful Connection Output
+
+You will see:
+
+```text id="1jlwmc"
+ubuntu@ip-172-31-xx-xx:~$
+```
+
+This means:
+✅ SSH successful.
+
+---
+
+# ERROR YOU FACED #4
+
+## “Permission denied (publickey)”
+
+### Causes
+
+* Wrong PEM file
+* PEM file missing
+* Wrong username
+* Wrong permissions
+
+### Fixes
+
+* Upload correct PEM
+* Use:
+
+  ```text id="jlwm1v"
+  ubuntu
+  ```
+* Run:
+
+  ```bash id="2jlwmf"
+  chmod 400 key.pem
+  ```
+
+---
+
+# Basic Ubuntu Commands Demonstrated
+
+## Clear terminal
+
+```bash id="3jlwmj"
+clear
+```
+
+---
+
+## Check directory
+
+```bash id="4jlwmn"
+pwd
+```
+
+---
+
+## List files
+
+```bash id="5jlwmk"
+ls
+```
+
+---
+
+## Create file
+
+```bash id="6jlwmp"
+touch file.txt
+```
+
+---
+
+## Add content
+
+```bash id="7jlwmq"
+nano file.txt
+```
+
+---
+
+## View content
+
+```bash id="8jlwmr"
+cat file.txt
+```
+
+---
+
+## Remove file
+
+```bash id="9jlwmt"
+rm file.txt
+```
+
+---
+
+# Step 17 — Logout Safely
+
+Run:
+
+```bash id="0jlwmu"
+exit
+```
+
+---
+
+# Step 18 — Stop Instance
+
+IMPORTANT for billing.
+
+1. EC2 Dashboard
+2. Select instance
+3. Instance state
+4. Click:
+
+```text id="jlwm6m"
+Stop Instance
+```
+
+---
+
+# Most Important Viva Questions
+
+## 1. What is EC2?
+
+Elastic Compute Cloud service providing virtual machines.
+
+---
+
+## 2. What is AMI?
+
+Amazon Machine Image used to launch instances.
+
+---
+
+## 3. What is Security Group?
+
+Firewall controlling traffic.
+
+---
+
+## 4. What is VPC?
+
+Virtual Private Cloud for isolated networking.
+
+---
+
+## 5. Why port 22 is used?
+
+SSH communication.
+
+---
+
+## 6. What is SSH?
+
+Secure remote login protocol.
+
+---
+
+## 7. Why chmod 400 is used?
+
+To secure private key permissions.
+
+---
+
+## 8. Why public IP is required?
+
+For internet access to EC2.
+
+---
+
+## 9. Difference between root user and IAM user?
+
+| Root User       | IAM User              |
+| --------------- | --------------------- |
+| Full AWS access | Limited/custom access |
+
+---
+
+## 10. Difference between Ubuntu and Windows EC2?
+
+| Ubuntu  | Windows   |
+| ------- | --------- |
+| SSH     | RDP       |
+| Port 22 | Port 3389 |
+
+---
+
+# Important Troubleshooting Answers for Viva
+
+## If EC2 Instance Connect fails
+
+Say:
+
+> “The instance is healthy and SSH through CloudShell is working. The issue is with browser-based EC2 Instance Connect service.”
+
+---
+
+# Final Result
+
+Successfully launched and connected to an Amazon EC2 Ubuntu instance using SSH through AWS CloudShell and executed Ubuntu commands remotely.
